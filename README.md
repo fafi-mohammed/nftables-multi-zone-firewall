@@ -25,3 +25,38 @@ Linux çekirdeği üzerinde **nftables** (`inet` tablosu, **Verdict Map**, **din
 
 ## Canlı Simülasyonu Çalıştırma
 `simulation/firewall_simulator.html` dosyasını bilgisayarınıza indirip herhangi bir web tarayıcısında çift tıklayarak açabilirsiniz.
+
+## Proje Sunum linki
+(https://canva.link/nva38po239lxvmz)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# nftables Multi-Zone Linux Firewall (with 4-Zone Isolation)
+
+A 4-zone isolated network firewall laboratory and browser-based simulation, built on the Linux kernel using **nftables** (featuring an `inet` table, **Verdict Maps**, a **dynamic SYN flood blacklist**, and **DNAT/SNAT**).
+
+## Network Topology and Zone Isolation
+
+| Zone | Interface | Subnet / IP | Role |
+| :--- | :--- | :--- | :--- |
+| **WAN** | `enp0s3` | `192.168.100.1/24` | External network / Kali Linux attacker (`192.168.100.50`) |
+| **LAN** | `enp0s8` | `10.10.0.1/24` | Protected internal network client (`10.10.0.10`) |
+| **DMZ** | `enp0s9` | `10.20.0.1/24` | Public-facing Nginx web server (`10.20.0.10`) |
+| **Mgmt** | `enp0s10` | `192.168.56.102/24` | Isolated Host-Only SSH management network |
+
+## Key Features
+- **Zero-Trust Architecture:** Default `policy drop` applied to `input` and `forward` chains.
+- **Verdict Map (`zone_policy`):** Single-step routing based on input/output interface pairs ($O(1)/O(\log n)$ complexity). - **In-Kernel SYN Flood Protection:** IPs sending more than 25 SYN packets per second (`burst 50`) are automatically added to the `syn_flood_blocklist` set for 10 minutes.
+- **Complete DMZ → LAN Isolation:** New connections originating from the web server toward the internal network are strictly prohibited (`100% packet loss`).
+
+## Repository Structure
+- `configs/nftables.conf` — The actual rule file used on the `Ubuntu-Firewall`.
+- `simulation/firewall_simulator.html` — An interactive, browser-based simulator that requires no installation.
+- `docs/` — Project report, presentation PDF, and verification screenshots.
+- `results/` — `iperf3` performance data for `100` and `5,000` rules.
+
+## Running the Live Simulation
+You can download the `simulation/firewall_simulator.html` file to your computer and open it by double-clicking it in any web browser.
+
+## Project Presentation link
+(https://canva.link/nva38po239lxvmz)
