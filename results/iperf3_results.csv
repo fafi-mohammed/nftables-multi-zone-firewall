@@ -1,0 +1,5 @@
+motor,kural_sayisi,bitrate_mbits_sec,tcp_retr
+nftables,100,287,112
+nftables,5000,285,153
+iptables,100,211,211
+iptables,5000,161,114
